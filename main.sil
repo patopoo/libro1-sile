@@ -1,11 +1,12 @@
 \begin[class=book, papersize=a4]{document}
+% Paquete nativo para lineas finas
+\use[module=packages.rules]
+% Paquete nativo para imagenes
+\use[module=packages.image]
 
 \language[main=es]
 \font[family=Liberation Serif, size=12pt]
 \set[parameter=document.baselineskip, value=16pt]
-
-% Paquete nativo para lineas finas
-\use[module=packages.rules]
 
 % Titulo global y autor
 \define[command=titulo-libro]{Libro Primero}
@@ -27,7 +28,7 @@
   cls:registerCommand("left-running-head", function (options, content)
     oldLeft(options, function ()
       SILE.process(content)
-      SILE.processString("\\skip[height=-4pt]\\fullrule[thickness=0.0pt]")
+      SILE.processString("\\skip[height=-4pt]\\fullrule[thickness=0.2pt]")
     end)
     SILE.call("right-running-head", {}, function ()
       SILE.call("book:right-running-head-font", {}, function ()
@@ -35,7 +36,7 @@
           SILE.processString("\\titulo-libro")
         end)
       end)
-      SILE.processString("\\skip[height=-4pt]\\fullrule[thickness=0.0pt]")
+      SILE.processString("\\skip[height=-4pt]\\fullrule[thickness=0.2pt]")
     end)
   end)
 }
@@ -45,11 +46,24 @@
 % ==========================================
 \nofolios
 \begin{center}
-  \skip[height=6cm]
+  \skip[height=3.5cm]
   \font[size=28pt, weight=700]{\titulo-libro}
-  \par\bigskip
-  
+
+  % Separacion entre titulo y autor (ajusta los cm o pt a tu gusto)
+  \par\skip[height=1.5cm]
   \font[size=16pt]{\autor-libro}
+
+  % Separacion hasta la imagen de portada
+  \par\skip[height=4cm]
+  \img[src=imagenes/logo1.bmp, width=30%fw]
+
+  % Resorte elastico que empuja lo siguiente hasta el fondo de la pagina
+  \par\vfill
+
+  % Pie de portada (Editorial y año)
+  \font[size=11pt]{Editorial Independiente}
+  \par\skip[height=0.2cm]
+  \font[size=10pt]{Santiago de Chile, 2026}  
 \end{center}
 \eject
 
