@@ -121,6 +121,26 @@
 }
 
 % ==========================================
+% CITA DE CODIGO
+% ==========================================
+\define[command=cita]{%
+  \par\medskip
+  \set[parameter=document.lskip, value=1.2cm]{%
+    \set[parameter=document.rskip, value=1.2cm]{%
+      \font[size=9.5pt]{%
+        \set[parameter=document.baselineskip, value=12.5pt]{%
+          \noindent\process\par
+        }%
+      }%
+    }%
+  }%
+  \medskip
+}
+
+\define[command=raya]{—}
+
+
+% ==========================================
 % 1. PORTADA (Sin numeracion)
 % ==========================================
 \nofolios
