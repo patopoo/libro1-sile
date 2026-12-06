@@ -2,7 +2,7 @@
 \set-counter[id=folio, value=1, display=arabic]
 \folios
 
-Este es el primer párrafo del libro. Si quieres agregar una aclaración o referencia bibliográfica en la parte inferior de la hoja, solo debes insertar el comando correspondiente\footnote{Esta nota aparecerá automáticamente al final de esta página, separada por una línea fina y numerada de forma correlativa.}.
+\dropcap[lines=2, right=2pt]{E}ste es el primer párrafo del libro. Si quieres agregar una aclaración o referencia bibliográfica en la parte inferior de la hoja, solo debes insertar el comando correspondiente...
 
 El texto principal continúa con normalidad y SILE calcula el espacio\footnote{texto nota 2.} exacto para que las notas nunca choquen con el número de página inferior.
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.

@@ -1,16 +1,95 @@
 \begin[class=book, papersize=a5]{document}
-% Paquete nativo para lineas finas
-\use[module=packages.rules]
-% Paquete nativo para imagenes
 \use[module=packages.image]
+\use[module=packages.rules]
+\use[module=packages.pdf]
+\use[module=packages.dropcaps]
 
 \language[main=es]
-\font[family=Liberation Serif, size=12pt]
-\set[parameter=document.baselineskip, value=16pt]
+\font[family=Liberation Serif, size=11pt]
+\set[parameter=document.baselineskip, value=14.5pt]
+
+% ==========================================
+% MARGENES EDITORIALES ASIMETRICOS (A5)
+% ==========================================
+\script{
+  local cls = SILE.documentState.documentClass
+  -- Pagina IMPAR (derecha): left = lomo (2.1cm), right = exterior (1.7cm)
+  cls:defineMaster({
+    id = "right",
+    firstContentFrame = "content",
+    frames = {
+      content = {
+        left = "2.1cm",
+        right = "width(page) - 1.7cm",
+        top = "1.9cm",
+        bottom = "top(footnotes)"
+      },
+      footnotes = {
+        left = "left(content)",
+        right = "right(content)",
+        height = "0",
+        bottom = "height(page) - 1.9cm"
+      },
+      runningHead = {
+        left = "left(content)",
+        right = "right(content)",
+        top = "top(content) - 1.0cm",
+        bottom = "top(content) - 0.35cm"
+      },
+      folio = {
+        left = "left(content)",
+        right = "right(content)",
+        top = "bottom(footnotes) + 0.4cm",
+        bottom = "bottom(footnotes) + 1.1cm"
+      }
+    }
+  })
+
+  -- Pagina PAR (izquierda): left = exterior (1.7cm), right = lomo (2.1cm)
+  cls:defineMaster({
+    id = "left",
+    firstContentFrame = "content",
+    frames = {
+      content = {
+        left = "1.7cm",
+        right = "width(page) - 2.1cm",
+        top = "1.9cm",
+        bottom = "top(footnotes)"
+      },
+      footnotes = {
+        left = "left(content)",
+        right = "right(content)",
+        height = "0",
+        bottom = "height(page) - 1.9cm"
+      },
+      runningHead = {
+        left = "left(content)",
+        right = "right(content)",
+        top = "top(content) - 1.0cm",
+        bottom = "top(content) - 0.35cm"
+      },
+      folio = {
+        left = "left(content)",
+        right = "right(content)",
+        top = "bottom(footnotes) + 0.4cm",
+        bottom = "bottom(footnotes) + 1.1cm"
+      }
+    }
+  })
+}
 
 % Titulo global y autor
 \define[command=titulo-libro]{Libro Primero}
 \define[command=autor-libro]{Perico de los Palotes}
+
+% ==========================================
+% METADATOS INTERNOS DEL PDF
+% ==========================================
+\pdf:metadata[key=Title, value="Libro Primero"]
+\pdf:metadata[key=Author, value="Perico de los Palotes"]
+\pdf:metadata[key=Subject, value="Novela / Ensayo literario"]
+\pdf:metadata[key=Keywords, value="literatura, novela, primera edicion"]
+
 
 % ==========================================
 % ENCABEZADOS ALTERNOS (SILE 0.14.17)
