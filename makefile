@@ -1,5 +1,5 @@
-MAIN = ejemplo1.sil
-PDF = ejemplo1.pdf
+MAIN = main.sil
+PDF = Libro1.pdf
 CHAPTERS = $(wildcard prologo.sil cap*.sil)
 
 # Compilar el libro (ejecuta dos veces para actualizar indice y referencias)
