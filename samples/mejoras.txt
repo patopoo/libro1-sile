@@ -1,0 +1,4 @@
+• Añadir la página de créditos/copyright detrás de la portada
+• Configurar los márgenes y tamaño de página (por ejemplo, formato libro a5 o 15x23 cm)
+• Activar los metadatos y marcadores navegables del PDF
+• Poner letras capitulares al inicio de los capítulos

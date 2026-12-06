@@ -1,4 +1,4 @@
-\begin[class=book, papersize=a4]{document}
+\begin[class=book, papersize=a5]{document}
 % Paquete nativo para lineas finas
 \use[module=packages.rules]
 % Paquete nativo para imagenes

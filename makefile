@@ -6,8 +6,8 @@ CHAPTERS = $(wildcard prologo.sil cap*.sil)
 all: $(PDF)
 
 $(PDF): $(MAIN) $(CHAPTERS)
-	sile $(MAIN)
-	sile $(MAIN)
+	sile $(MAIN) -o $@
+	sile $(MAIN) -o $@
 
 # Compilar y abrir automaticamente en Windows
 ver: $(PDF)
