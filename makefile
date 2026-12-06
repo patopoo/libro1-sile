@@ -14,6 +14,6 @@ ver: $(PDF)
 
 # Limpiar archivos temporales y el PDF generado
 clean:
-	rm -f $(PDF) *.toc
+	rm -f *.toc
 
 .PHONY: all ver clean
