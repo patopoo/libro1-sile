@@ -46,25 +46,51 @@
 % ==========================================
 \nofolios
 \begin{center}
-  \skip[height=3.5cm]
+  \skip[height=1.5cm] % <-- Antes 2.5cm (ahorra 1cm)
   \font[size=28pt, weight=700]{\titulo-libro}
 
-  % Separacion entre titulo y autor (ajusta los cm o pt a tu gusto)
-  \par\skip[height=1.5cm]
+  \par\skip[height=0.4cm]
+  \font[size=14pt, style=italic]{Subtítulo o descripción breve de la obra}
+
+  \par\skip[height=1cm] % <-- Antes 1.5cm (ahorra 0.5cm)
   \font[size=16pt]{\autor-libro}
 
-  % Separacion hasta la imagen de portada
-  \par\skip[height=4cm]
-  \img[src=imagenes/logo1.bmp, width=30%fw]
-
-  % Resorte elastico que empuja lo siguiente hasta el fondo de la pagina
-  \par\vfill
-
-  % Pie de portada (Editorial y año)
+  \par\skip[height=1cm] % <-- Antes 2cm (ahorra 1cm)
+  \img[src=imagenes/logo1.bmp, width=45%fw] % <-- Antes 55%fw (reduce alto proporcionalmente)
+\end{center}
+\vfill
+\begin{center}
   \font[size=11pt]{Editorial Independiente}
   \par\skip[height=0.2cm]
-  \font[size=10pt]{Santiago de Chile, 2026}  
+  \font[size=10pt]{Santiago de Chile, 2026}
 \end{center}
+\eject
+
+% ==========================================
+% 1B. PAGINA DE CREDITOS (Reverso de portada)
+% ==========================================
+\nofolios
+\hbox{}
+\vfill
+\begin{raggedright}
+  \font[size=9.5pt]{
+    \em{\titulo-libro}
+    \par\skip[height=0.2cm]
+    © 2026, \autor-libro
+    \par\skip[height=0.4cm]
+    Primera edición: diciembre de 2026
+    \par\skip[height=0.4cm]
+    Diseño y maquetación: \autor-libro
+    \par\skip[height=0.2cm]
+    ISBN: 978-956-00-0000-0
+    \par\skip[height=0.4cm]
+    Reservados todos los derechos. No se permite la reproducción total o parcial de esta obra sin la autorización escrita del titular del copyright.
+    \par\skip[height=0.4cm]
+    \em{Compuesto tipográficamente con SILE en fuente Liberation Serif.}
+    \par\skip[height=0.2cm]
+    Impreso en Chile / Printed in Chile
+  }
+\end{raggedright}
 \eject
 
 % ==========================================
@@ -72,14 +98,14 @@
 % ==========================================
 \nofolios
 
-% Dedicatoria
+% Dedicatoria (Página 3 - derecha)
 \begin{raggedleft}
   \skip[height=4cm]
   \em{Para quienes disfrutan de la lectura.}
 \end{raggedleft}
-\eject
+\open-double-page % <-- Deja página 4 en blanco y cae en página 5 (derecha)
 
-% Indice automatico
+% Indice automatico (Página 5 - derecha)
 \tableofcontents
 \eject
 
@@ -87,13 +113,15 @@
 \nofolios
 \set-counter[id=folio, value=1, display=ROMAN]
 \include[src=prologo.sil]
-\eject
-
 
 % ==========================================
 % 3. CUERPO DEL LIBRO (Numeros arabigos desde 1)
 % ==========================================
 \nofolios
+\script{
+  SILE.scratch.headers.left = nil
+  SILE.scratch.headers.right = nil
+}
 \include[src=cap1.sil]
 \vfill
 \include[src=cap2.sil]
