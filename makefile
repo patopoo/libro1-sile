@@ -9,10 +9,11 @@ $(PDF): $(MAIN) $(CHAPTERS)
 	sile $(MAIN) -o $@
 	sile $(MAIN) -o $@
 
-# Compilar y abrir automaticamente en Windows
 ver: $(PDF)
 	papers $(PDF)
 
 # Limpiar archivos temporales y el PDF generado
 clean:
 	rm -f $(PDF) *.toc
+
+.PHONY: all ver clean
