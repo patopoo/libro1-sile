@@ -5,7 +5,7 @@
 \use[module=packages.dropcaps]
 
 \language[main=es]
-\font[family=Liberation Serif, size=11pt]
+\font[family=DejaVu Serif, size=11pt]
 \set[parameter=document.baselineskip, value=14.5pt]
 
 % ==========================================
@@ -80,16 +80,15 @@
 
 % Titulo global y autor
 \define[command=titulo-libro]{Libro Primero}
-\define[command=autor-libro]{Perico de los Palotes}
+\define[command=autor-libro]{I AM}
 
 % ==========================================
 % METADATOS INTERNOS DEL PDF
 % ==========================================
 \pdf:metadata[key=Title, value="Libro Primero"]
 \pdf:metadata[key=Author, value="Perico de los Palotes"]
-\pdf:metadata[key=Subject, value="Novela / Ensayo literario"]
-\pdf:metadata[key=Keywords, value="literatura, novela, primera edicion"]
-
+\pdf:metadata[key=Subject, value="Discurso"]
+\pdf:metadata[key=Keywords, value="Discurso"]
 
 % ==========================================
 % ENCABEZADOS ALTERNOS (SILE 0.14.17)
@@ -177,7 +176,7 @@
     \par\skip[height=0.2cm]
     © 2026, \autor-libro
     \par\skip[height=0.4cm]
-    Primera edición: diciembre de 2026
+    Edición: diciembre de 2026
     \par\skip[height=0.4cm]
     Diseño y maquetación: \autor-libro
     \par\skip[height=0.2cm]
@@ -185,7 +184,7 @@
     \par\skip[height=0.4cm]
     Reservados todos los derechos. No se permite la reproducción total o parcial de esta obra sin la autorización escrita del titular del copyright.
     \par\skip[height=0.4cm]
-    \em{Compuesto tipográficamente con SILE en fuente Liberation Serif.}
+    \em{Compuesto tipográficamente con SILE en fuente DejaVu Serif.}
     \par\skip[height=0.2cm]
     Impreso en Chile / Printed in Chile
   }
