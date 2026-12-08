@@ -5,6 +5,7 @@ wsl --install
 
 dnf install sile
 apt update && sudo apt install -y sile
+sudo dnf install dejavu-serif-fonts
 
 ### validar
 sile --version
